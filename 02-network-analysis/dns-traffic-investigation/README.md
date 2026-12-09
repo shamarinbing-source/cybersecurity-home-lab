@@ -63,3 +63,54 @@ This investigation demonstrated how Wireshark can capture and analyze DNS traffi
 
 ## Evidence
 Screenshots are maintained in the `evidence/` folder.
+## Investigation Findings
+
+### 1. DNS Query Observations
+- Applied the Wireshark display filter `dns` to isolate DNS traffic.
+- Observed DNS queries for `example.com`.
+- Observed both HTTPS (DNS type HTTPS) and A record queries.
+- Observed DNS responses associated with the queries.
+
+### 2. DNS Response Analysis
+- The DNS response for `example.com` contained two answer records.
+- An IPv4 A record was observed: `172.66.147.243`.
+- The DNS response displayed the status `No error`.
+- The observed response time was approximately 6.17 milliseconds.
+
+### 3. Additional Domain Observed
+- The capture also contained DNS requests for `sug.privacyguardiansearch.com`.
+- This domain was recorded as an additional observation.
+- No conclusion about malicious activity was made based on DNS traffic alone.
+
+## Security Analysis
+
+DNS monitoring helps security analysts identify domain lookups, investigate suspicious destinations, and understand how devices communicate with external services.
+
+Unexpected or unfamiliar domains should be investigated using additional evidence, including domain reputation, endpoint activity, and related network connections.
+
+## Security Recommendations
+
+1. Monitor DNS queries for unusual or unexpected domains.
+2. Investigate unfamiliar domains before classifying them as malicious.
+3. Review DNS response records and associated IP addresses.
+4. Correlate DNS activity with endpoint and firewall logs.
+5. Preserve packet captures as investigation evidence.
+
+## Conclusion
+
+This investigation demonstrated how Wireshark can capture and filter DNS traffic, identify DNS queries and responses, and inspect returned records.
+
+The exercise established a foundation for network traffic analysis and SOC investigations.
+
+## Evidence
+
+Screenshots documenting the packet capture, DNS queries, and DNS responses are included in this project folder.
+
+## Skills Demonstrated
+
+- Wireshark packet capture
+- DNS traffic filtering and analysis
+- DNS query and response inspection
+- IPv4 A record identification
+- Basic network security investigation
+- Security documentation and evidence collection
